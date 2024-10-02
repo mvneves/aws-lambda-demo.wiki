@@ -44,7 +44,7 @@ aws lambda create-function \
     --region $REGION
 ```
 
-Passo 4: Configurar o API Gateway
+# Passo 5: Configurar o API Gateway
 
 Criar a API HTTP via AWS CLI:
 
@@ -71,12 +71,17 @@ aws lambda add-permission \
     --source-arn "arn:aws:execute-api:$REGION:$AWS_ACCOUNT_ID:$API_ID/*"
 ```
 
-Passo 5: Testar a Aplicação
+Passo 6: Testar a Aplicação
 
 Abrir o endereço da API pelo browser e fazer o upload de um arquivo.
 
 Para obter o endereço da API:
 ```
 aws apigatewayv2 get-api --api-id $API_ID --query 'ApiEndpoint' --output text
+```
+
+Verifique se o arquivo foi enviado para o bucket S3:
+```
+aws s3 ls s3://$BUCKET_NAME
 ```
 
