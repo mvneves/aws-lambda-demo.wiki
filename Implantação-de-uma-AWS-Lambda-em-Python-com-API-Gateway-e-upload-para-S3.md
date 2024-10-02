@@ -85,3 +85,15 @@ Verifique se o arquivo foi enviado para o bucket S3:
 aws s3 ls s3://$BUCKET_NAME
 ```
 
+# Limpeza dos Recursos (Opcional)
+
+```
+# Excluir a função Lambda
+aws lambda delete-function --function-name $FUNCTION_NAME
+
+# Excluir a API Gateway
+aws apigatewayv2 delete-api --api-id $API_ID
+
+# Excluir o bucket S3 e seu conteúdo
+aws s3 rb s3://$BUCKET_NAME --force
+```
