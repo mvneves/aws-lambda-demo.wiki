@@ -46,4 +46,37 @@ aws lambda create-function \
 
 Passo 4: Configurar o API Gateway
 
+Criar a API HTTP via AWS CLI:
+
+```
+API_ID=$(aws apigatewayv2 create-api --name 'UploadAPI' --protocol-type 'HTTP' --target $(aws lambda get-function --function-name $FUNCTION_NAME --query 'Configuration.FunctionArn' --output text) --query 'ApiId' --output text)
+echo "O ID da API é: $API_ID"
+```
+
+Obter a URL da API:
+
+```
+API_URL=$(aws apigatewayv2 get-api --api-id $API_ID --query 'ApiEndpoint' --output text)
+echo "A URL da API é: $API_URL"
+```
+
+Dar permissão para que o API Gateway invoque a função Lambda:
+
+```
+aws lambda add-permission \
+    --function-name $FUNCTION_NAME \
+    --statement-id apigateway-access \
+    --action 'lambda:InvokeFunction' \
+    --principal apigateway.amazonaws.com \
+    --source-arn "arn:aws:execute-api:$REGION:$AWS_ACCOUNT_ID:$API_ID/*"
+```
+
+Passo 5: Testar a Aplicação
+
+Abrir o endereço da API pelo browser e fazer o upload de um arquivo.
+
+Para obter o endereço da API:
+```
+aws apigatewayv2 get-api --api-id $API_ID --query 'ApiEndpoint' --output text
+```
 
