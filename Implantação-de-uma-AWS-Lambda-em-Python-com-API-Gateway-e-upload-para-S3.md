@@ -34,6 +34,10 @@ aws s3 mb s3://$BUCKET_NAME --region $REGION
 # Passo 4: Criar a Função Lambda
 
 ```
+zip $ZIP_FILE lambda_function.py
+```
+
+```
 aws lambda create-function \
     --function-name $FUNCTION_NAME \
     --runtime python3.9 \
