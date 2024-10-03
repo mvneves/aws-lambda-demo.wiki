@@ -75,7 +75,7 @@ aws lambda add-permission \
     --source-arn "arn:aws:execute-api:$REGION:$AWS_ACCOUNT_ID:$API_ID/*"
 ```
 
-Passo 6: Testar a Aplicação
+# Passo 6: Testar a Aplicação
 
 Abrir o endereço da API pelo browser e fazer o upload de um arquivo.
 
